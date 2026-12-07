@@ -1,0 +1,275 @@
+:root {
+  --default-font: "Verdana", Arial, sans-serif;
+  --heading-font: "Trebuchet MS", Arial, sans-serif;
+  --nav-font: "Verdana", Arial, sans-serif;
+}
+
+h1,
+.hero .hero-content h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: 0.02em;
+}
+
+h2,
+.section-title h2 {
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-weight: 700;
+  color: #69dcf6;
+  letter-spacing: 0.03em;
+}
+
+h3 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #b9ddf5;
+}
+
+h4 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #e0f2fe;
+}
+
+h5 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #c6d7e7;
+}
+
+h6 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #afc5d8;
+}
+
+p,
+.section-title p,
+.hero .hero-content p {
+  font-family: var(--default-font);
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: #d1deea;
+}
+.main .btn,
+.hero .hero-actions .btn.btn-primary,
+.hero .hero-actions .btn.btn-outline,
+.about .intro-content .cta-group .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: #69dcf6;
+  color: #07161e;
+  border: 2px solid #69dcf6;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 5px 16px rgba(105, 220, 246, 0.18);
+  transition: background-color 0.2s, border-color 0.2s,
+              color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.hero .hero-actions .btn.btn-outline {
+  background: transparent;
+  color: #69dcf6;
+}
+
+.main .btn:hover,
+.hero .hero-actions .btn.btn-primary:hover,
+.hero .hero-actions .btn.btn-outline:hover,
+.about .intro-content .cta-group .btn-ghost:hover {
+  background: #c4f4ff;
+  color: #07161e;
+  border-color: #c4f4ff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(105, 220, 246, 0.3);
+}
+
+.main .btn:active,
+.hero .hero-actions .btn.btn-primary:active,
+.hero .hero-actions .btn.btn-outline:active,
+.about .intro-content .cta-group .btn-ghost:active {
+  background: #35b8d5;
+  color: #07161e;
+  border-color: #35b8d5;
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.main .btn:focus-visible,
+.hero .hero-actions .btn.btn-primary:focus-visible,
+.hero .hero-actions .btn.btn-outline:focus-visible,
+.about .intro-content .cta-group .btn-ghost:focus-visible {
+  outline: 3px solid #ffe08a;
+  outline-offset: 4px;
+}
+
+.main p a,
+.main li a,
+.footer .credits a {
+  color: #69dcf6;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.2s, text-decoration-thickness 0.2s;
+}
+
+.main p a:hover,
+.main li a:hover,
+.footer .credits a:hover {
+  color: #ffe08a;
+  text-decoration-thickness: 2px;
+}
+#about,
+#resume,
+#portfolio {
+  padding: 80px 0;
+  margin-bottom: 24px;
+}
+
+#about .section-title,
+#resume .section-title,
+#portfolio .section-title {
+  padding-bottom: 28px;
+  margin-bottom: 20px;
+}
+
+#about .row,
+#resume .row,
+#portfolio .row {
+  --bs-gutter-x: 32px;
+  --bs-gutter-y: 32px;
+}
+
+#about .intro-content,
+#about .profile-figure,
+#skills .skill-box,
+#resume .resume-item,
+#portfolio .portfolio-card {
+  background-color: #182a36;
+  border: 1px solid #36596b;
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+#about .intro-content {
+  padding: 32px;
+}
+
+#about .profile-figure {
+  padding: 16px;
+  margin: 0;
+}
+
+#about .profile-figure .profile-photo {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+#skills .skill-box {
+  padding: 24px;
+  height: 100%;
+}
+
+#resume .resume-item {
+  padding: 28px;
+  margin-bottom: 0;
+  height: 100%;
+}
+
+#resume .education-item,
+#resume .experience-item {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+#resume .education-item:last-child,
+#resume .experience-item:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+#portfolio .portfolio-item {
+  display: flex;
+}
+
+#portfolio .portfolio-card {
+  width: 100%;
+  margin-bottom: 0;
+  overflow: hidden;
+}
+
+#portfolio .portfolio-card .portfolio-info {
+  padding: 24px;
+}
+
+@media (max-width: 767px) {
+  #about,
+  #resume,
+  #portfolio {
+    padding: 40px 0;
+    margin-bottom: 16px;
+  }
+
+  #about .intro-content,
+  #resume .resume-item,
+  #portfolio .portfolio-card .portfolio-info {
+    padding: 20px;
+  }
+}
+#header {
+  background-color: #102530;
+  border-bottom: 2px solid #36596b;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+#navmenu > ul {
+  gap: 6px;
+}
+
+#navmenu > ul > li {
+  padding: 0;
+}
+
+#navmenu > ul > li > a {
+  padding: 10px 16px;
+  border-radius: 10px;
+  color: #dcebf5;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+#navmenu > ul > li > a:hover,
+#navmenu > ul > li > a.active {
+  background-color: #224659;
+  color: #91efff;
+}
+
+#navmenu > ul > li > a::before {
+  display: none;
+}
+
+#navmenu > ul > li > a:focus-visible {
+  outline: 2px solid #ffe08a;
+  outline-offset: 3px;
+}
+
+#skills .progress {
+  height: 14px;
+  background-color: #0b1822;
+  border: 1px solid #36596b;
+  border-radius: 20px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+#skills .progress-bar {
+  background: linear-gradient(90deg, #35b8d5, #91efff);
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(105, 220, 246, 0.35);
+}
