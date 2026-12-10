@@ -125,38 +125,76 @@
 
           <div class="col-lg-7">
             <div class="contact-form" data-aos="fade-up" data-aos-delay="300">
-              <h3>Get In Touch</h3>
-              <p>Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Vestibulum ante ipsum primis.</p>
+              <h3>Kontaktų forma</h3>
+              <p>Užpildykite kontaktinius duomenis ir įvertinkite svetainę.</p>
 
-              <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
-                <div class="row gy-4">
+              <form id="contact-form" class="ld11-form" novalidate>
+  <div class="row gy-4">
 
-                  <div class="col-md-6">
-                    <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
-                  </div>
+    <div class="col-md-6">
+      <label for="vardas">Vardas</label>
+      <input type="text" id="vardas" name="vardas"
+             class="form-control" autocomplete="given-name" required>
+    </div>
 
-                  <div class="col-md-6 ">
-                    <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
-                  </div>
+    <div class="col-md-6">
+      <label for="pavarde">Pavardė</label>
+      <input type="text" id="pavarde" name="pavarde"
+             class="form-control" autocomplete="family-name" required>
+    </div>
 
-                  <div class="col-12">
-                    <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
-                  </div>
+    <div class="col-md-6">
+      <label for="pastas">El. paštas</label>
+      <input type="email" id="pastas" name="pastas"
+             class="form-control" autocomplete="email" required>
+    </div>
 
-                  <div class="col-12">
-                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
-                  </div>
+    <div class="col-md-6">
+      <label for="telefonas">Telefono numeris</label>
+      <input type="tel" id="telefonas" name="telefonas"
+             class="form-control" autocomplete="tel" required>
+    </div>
 
-                  <div class="col-12 text-center">
-                    <div class="loading">Loading</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">Your message has been sent. Thank you!</div>
+    <div class="col-12">
+      <label for="adresas">Adresas</label>
+      <input type="text" id="adresas" name="adresas"
+             class="form-control" autocomplete="street-address" required>
+    </div>
 
-                    <button type="submit" class="btn">Send Message</button>
-                  </div>
+    <div class="col-12">
+      <label for="vertinimas1">
+        Kaip vertinate svetainės dizainą? (1–10)
+      </label>
+      <input type="number" id="vertinimas1" name="vertinimas1"
+             class="form-control" min="1" max="10" step="1" required>
+    </div>
 
-                </div>
-              </form>
+    <div class="col-12">
+      <label for="vertinimas2">
+        Kaip vertinate turinio aiškumą? (1–10)
+      </label>
+      <input type="number" id="vertinimas2" name="vertinimas2"
+             class="form-control" min="1" max="10" step="1" required>
+    </div>
+
+    <div class="col-12">
+      <label for="vertinimas3">
+        Kaip vertinate naudojimosi patogumą? (1–10)
+      </label>
+      <input type="number" id="vertinimas3" name="vertinimas3"
+             class="form-control" min="1" max="10" step="1" required>
+    </div>
+
+    <div class="col-12">
+      <button type="submit" id="send-button" class="btn" disabled>
+        Siųsti
+      </button>
+    </div>
+
+  </div>
+</form>
+
+<div id="form-results" class="form-results" aria-live="polite" hidden></div>
 
             </div>
           </div>
@@ -212,6 +250,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 
