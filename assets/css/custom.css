@@ -762,3 +762,32 @@ p,
   color: #91efff;
   font-weight: 700;
 }
+#contact .ld11-form .form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#contact .ld11-form .form-control.field-invalid {
+  border-color: #ff8b8b;
+  box-shadow: 0 0 0 3px rgba(255, 139, 139, 0.15);
+}
+
+#contact .ld11-form .field-error {
+  margin: 6px 0 0;
+  color: #ff9f9f;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+#contact .ld11-form .btn.btn-clear {
+  background-color: transparent;
+  color: #69dcf6;
+  border-color: #69dcf6;
+}
+
+#contact .ld11-form .btn.btn-clear:hover:not(:disabled) {
+  background-color: #224659;
+  color: #edf8ff;
+  border-color: #69dcf6;
+}
