@@ -254,7 +254,42 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const statuses = Object.keys(columns);
+const storageKey = "cv-skill-states-v1";
 
+function saveSkills() {
+  try {
+    const states = skills.map((skill) => ({
+      id: skill.id,
+      busena: skill.busena
+    }));
+
+    localStorage.setItem(storageKey, JSON.stringify(states));
+  } catch (error) {
+    console.warn("Nepavyko išsaugoti įgūdžių būsenų.", error);
+  }
+}
+
+function loadSkills() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+
+    if (!Array.isArray(saved)) {
+      return;
+    }
+
+    for (const skill of skills) {
+      const savedSkill = saved.find((item) =>
+        item && item.id === skill.id && statuses.includes(item.busena)
+      );
+
+      if (savedSkill) {
+        skill.busena = savedSkill.busena;
+      }
+    }
+  } catch (error) {
+    console.warn("Nepavyko atkurti įgūdžių būsenų.", error);
+  }
+}
   function setText(id, value) {
     document.getElementById(id).textContent = value;
   }
@@ -420,11 +455,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     skill.busena = newStatus;
+    saveSkills();
 
     renderSkills();
     updateInformation();
   }
-
+  loadSkills();
   renderSkills();
   updateInformation();
 });
