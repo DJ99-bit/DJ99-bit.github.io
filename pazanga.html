@@ -70,7 +70,7 @@
     </div>
   </header>
 
- <main class="main">
+<main class="main">
 
   <section id="pazanga" class="section">
 
@@ -79,140 +79,112 @@
       <p>Mano elektronikos ir programavimo įgūdžių tobulėjimas.</p>
     </div>
 
-<div class="container" data-aos="fade-up" data-aos-delay="100">
-<div class="xp-panel">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-  <div class="xp-overview">
+      <div class="xp-panel">
 
-    <div class="xp-overview-card">
-      <p class="xp-label">Sukaupta patirtis</p>
-      <strong class="xp-value">180 XP</strong>
+        <div class="xp-overview">
+
+          <div class="xp-overview-card">
+            <p class="xp-label">Sukaupta patirtis</p>
+            <strong id="total-xp" class="xp-value">0 XP</strong>
+          </div>
+
+          <div class="xp-overview-card">
+            <p class="xp-label">Esamas lygis</p>
+            <strong id="current-level" class="xp-value">1</strong>
+          </div>
+
+          <div class="xp-overview-card">
+            <p class="xp-label">Rangas</p>
+            <strong id="current-rank" class="xp-value">
+              Pradedantysis
+            </strong>
+          </div>
+
+        </div>
+
+        <div class="xp-progress-block">
+
+          <div class="xp-progress-heading">
+            <h3 id="xp-progress-title">Progresas iki 2 lygio</h3>
+            <strong id="xp-progress-percent">0 %</strong>
+          </div>
+
+          <div id="xp-progress-track"
+               class="xp-progress-track"
+               role="progressbar"
+               aria-label="Patirties taškų progresas"
+               aria-valuemin="0"
+               aria-valuemax="100"
+               aria-valuenow="0">
+            <div id="xp-progress-fill" class="xp-progress-fill"></div>
+          </div>
+
+          <p id="xp-progress-note" class="xp-progress-note">
+            Iki kito lygio liko 50 XP.
+          </p>
+
+        </div>
+
+        <div class="xp-statistics">
+
+          <div class="xp-stat">
+            <strong id="total-skills" class="xp-value">0</strong>
+            <p class="xp-label">Iš viso įgūdžių</p>
+          </div>
+
+          <div class="xp-stat">
+            <strong id="completed-skills" class="xp-value">0</strong>
+            <p class="xp-label">Atlikti įgūdžiai</p>
+          </div>
+
+          <div class="xp-stat">
+            <strong id="completed-percent" class="xp-value">0 %</strong>
+            <p class="xp-label">Atliktų įgūdžių dalis</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="kanban-board">
+
+        <div class="kanban-column kanban-planned">
+          <h3>
+            Planuojama
+            <span id="planned-count" class="kanban-count">0</span>
+          </h3>
+
+          <div id="planned-skills"></div>
+        </div>
+
+        <div class="kanban-column kanban-learning">
+          <h3>
+            Mokomasi
+            <span id="learning-count" class="kanban-count">0</span>
+          </h3>
+
+          <div id="learning-skills"></div>
+        </div>
+
+        <div class="kanban-column kanban-completed">
+          <h3>
+            Atlikta
+            <span id="completed-count" class="kanban-count">0</span>
+          </h3>
+
+          <div id="completed-skills-list"></div>
+        </div>
+
+      </div>
+
+      <p class="kanban-note">
+        Visų įgūdžių vertė:
+        <strong id="available-xp">0 XP</strong>.
+      </p>
+
     </div>
-
-    <div class="xp-overview-card">
-      <p class="xp-label">Esamas lygis</p>
-      <strong class="xp-value">3</strong>
-    </div>
-
-    <div class="xp-overview-card">
-      <p class="xp-label">Rangas</p>
-      <strong class="xp-value">Specialistas</strong>
-    </div>
-
-  </div>
-
-  <div class="xp-progress-block">
-
-    <div class="xp-progress-heading">
-      <h3>Progresas iki 4 lygio</h3>
-      <strong>20 %</strong>
-    </div>
-
-    <div class="xp-progress-track"
-         role="progressbar"
-         aria-label="Pažanga iki ketvirto lygio"
-         aria-valuemin="0"
-         aria-valuemax="100"
-         aria-valuenow="20">
-      <div class="xp-progress-fill"></div>
-    </div>
-
-    <p class="xp-progress-note">
-      Šiame lygyje: <strong>30 / 150 XP</strong>.
-      Iki 4 lygio liko <strong>120 XP</strong>.
-    </p>
-
-  </div>
-
-  <div class="xp-statistics">
-
-    <div class="xp-stat">
-      <strong class="xp-value">8</strong>
-      <p class="xp-label">Iš viso įgūdžių</p>
-    </div>
-
-    <div class="xp-stat">
-      <strong class="xp-value">4</strong>
-      <p class="xp-label">Atlikti įgūdžiai</p>
-    </div>
-
-    <div class="xp-stat">
-      <strong class="xp-value">50 %</strong>
-      <p class="xp-label">Atliktų įgūdžių dalis</p>
-    </div>
-
-  </div>
-
-</div>
-  <div class="kanban-board">
-
-    <div class="kanban-column kanban-planned">
-      <h3>Planuojama <span class="kanban-count">2</span></h3>
-
-      <article class="kanban-card">
-        <h4>C programavimas įterptinėms sistemoms</h4>
-        <p>Būsena: Planuojama</p>
-        <strong class="kanban-xp">70 XP</strong>
-      </article>
-
-      <article class="kanban-card">
-        <h4>Skaitmeninių signalų apdorojimas</h4>
-        <p>Būsena: Planuojama</p>
-        <strong class="kanban-xp">70 XP</strong>
-      </article>
-    </div>
-
-    <div class="kanban-column kanban-learning">
-      <h3>Mokomasi <span class="kanban-count">2</span></h3>
-
-      <article class="kanban-card">
-        <h4>STM32 mikrovaldiklių programavimas</h4>
-        <p>Būsena: Mokomasi</p>
-        <strong class="kanban-xp">60 XP</strong>
-      </article>
-
-      <article class="kanban-card">
-        <h4>Spausdintinių plokščių projektavimas</h4>
-        <p>Būsena: Mokomasi</p>
-        <strong class="kanban-xp">60 XP</strong>
-      </article>
-    </div>
-
-    <div class="kanban-column kanban-completed">
-      <h3>Atlikta <span class="kanban-count">4</span></h3>
-
-      <article class="kanban-card">
-        <h4>MATLAB grafikų braižymas</h4>
-        <p>Būsena: Atlikta</p>
-        <strong class="kanban-xp">60 XP</strong>
-      </article>
-
-      <article class="kanban-card">
-        <h4>HTML pagrindai</h4>
-        <p>Būsena: Atlikta</p>
-        <strong class="kanban-xp">40 XP</strong>
-      </article>
-
-      <article class="kanban-card">
-        <h4>CSS stilių kūrimas</h4>
-        <p>Būsena: Atlikta</p>
-        <strong class="kanban-xp">50 XP</strong>
-      </article>
-
-      <article class="kanban-card">
-        <h4>GitHub Pages naudojimas</h4>
-        <p>Būsena: Atlikta</p>
-        <strong class="kanban-xp">30 XP</strong>
-      </article>
-    </div>
-
-  </div>
-
-  <p class="kanban-note">
-    Visų įgūdžių vertė: <strong>440 XP</strong>.
-  </p>
-
-</div>
 
   </section>
 
@@ -261,6 +233,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 

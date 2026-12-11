@@ -219,3 +219,212 @@ document.addEventListener("DOMContentLoaded", () => {
   formatPhone();
   updateButton();
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const section = document.getElementById("pazanga");
+
+  if (!section) {
+    return;
+  }
+
+  const skills = [
+    { id: 1, pavadinimas: "C programavimas įterptinėms sistemoms", busena: "Planuojama", xp: 70 },
+    { id: 2, pavadinimas: "Skaitmeninių signalų apdorojimas", busena: "Planuojama", xp: 70 },
+    { id: 3, pavadinimas: "STM32 mikrovaldiklių programavimas", busena: "Mokomasi", xp: 60 },
+    { id: 4, pavadinimas: "Spausdintinių plokščių projektavimas", busena: "Mokomasi", xp: 60 },
+    { id: 5, pavadinimas: "MATLAB grafikų braižymas", busena: "Atlikta", xp: 60 },
+    { id: 6, pavadinimas: "HTML pagrindai", busena: "Atlikta", xp: 40 },
+    { id: 7, pavadinimas: "CSS stilių kūrimas", busena: "Atlikta", xp: 50 },
+    { id: 8, pavadinimas: "GitHub Pages naudojimas", busena: "Atlikta", xp: 30 }
+  ];
+
+  const columns = {
+    Planuojama: {
+      cards: document.getElementById("planned-skills"),
+      count: document.getElementById("planned-count")
+    },
+    Mokomasi: {
+      cards: document.getElementById("learning-skills"),
+      count: document.getElementById("learning-count")
+    },
+    Atlikta: {
+      cards: document.getElementById("completed-skills-list"),
+      count: document.getElementById("completed-count")
+    }
+  };
+
+  const statuses = Object.keys(columns);
+
+  function setText(id, value) {
+    document.getElementById(id).textContent = value;
+  }
+
+  function formatPercent(value) {
+    return String(Math.round(value * 10) / 10).replace(".", ",") + " %";
+  }
+
+  function calculateXP() {
+    return skills.reduce((sum, skill) => {
+      return sum + (skill.busena === "Atlikta" ? skill.xp : 0);
+    }, 0);
+  }
+
+  function getLevelInfo(xp) {
+    if (xp >= 300) {
+      return {
+        level: 4,
+        rank: "Profesionalas",
+        start: 300,
+        next: null
+      };
+    }
+
+    if (xp >= 150) {
+      return {
+        level: 3,
+        rank: "Specialistas",
+        start: 150,
+        next: 300
+      };
+    }
+
+    if (xp >= 50) {
+      return {
+        level: 2,
+        rank: "Praktikantas",
+        start: 50,
+        next: 150
+      };
+    }
+
+    return {
+      level: 1,
+      rank: "Pradedantysis",
+      start: 0,
+      next: 50
+    };
+  }
+
+  function renderSkills() {
+    for (const [status, column] of Object.entries(columns)) {
+      column.cards.replaceChildren();
+
+      column.count.textContent = skills.filter(
+        (skill) => skill.busena === status
+      ).length;
+    }
+
+    for (const skill of skills) {
+      const card = document.createElement("article");
+      card.className = "kanban-card";
+
+      const title = document.createElement("h4");
+      title.textContent = skill.pavadinimas;
+
+      const label = document.createElement("label");
+      label.className = "kanban-status-label";
+      label.htmlFor = "skill-status-" + skill.id;
+      label.textContent = "Būsena";
+
+      const select = document.createElement("select");
+      select.id = label.htmlFor;
+      select.className = "kanban-status-select";
+
+      for (const status of statuses) {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        select.appendChild(option);
+      }
+
+      select.value = skill.busena;
+
+      select.addEventListener("change", () => {
+        changeSkillStatus(skill.id, select.value);
+
+        document.getElementById(select.id).focus({
+          preventScroll: true
+        });
+      });
+
+      const xp = document.createElement("strong");
+      xp.className = "kanban-xp";
+      xp.textContent = skill.xp + " XP";
+
+      card.append(title, label, select, xp);
+      columns[skill.busena].cards.appendChild(card);
+    }
+  }
+
+  function updateInformation() {
+    const xp = calculateXP();
+    const info = getLevelInfo(xp);
+
+    const completed = skills.filter(
+      (skill) => skill.busena === "Atlikta"
+    ).length;
+
+    const completedPercent = skills.length
+      ? completed / skills.length * 100
+      : 0;
+
+    const progress = info.next === null
+      ? 100
+      : (xp - info.start) / (info.next - info.start) * 100;
+
+    setText("total-xp", xp + " XP");
+    setText("current-level", info.level);
+    setText("current-rank", info.rank);
+    setText("total-skills", skills.length);
+    setText("completed-skills", completed);
+    setText("completed-percent", formatPercent(completedPercent));
+
+    setText(
+      "available-xp",
+      skills.reduce((sum, skill) => sum + skill.xp, 0) + " XP"
+    );
+
+    setText("xp-progress-percent", formatPercent(progress));
+
+    document.getElementById("xp-progress-fill").style.width =
+      progress + "%";
+
+    document.getElementById("xp-progress-track").setAttribute(
+      "aria-valuenow",
+      String(Math.round(progress * 10) / 10)
+    );
+
+    if (info.next === null) {
+      setText("xp-progress-title", "Pasiektas aukščiausias lygis");
+      setText("xp-progress-note", "Pasiektas 4 lygis – Profesionalas.");
+    } else {
+      setText(
+        "xp-progress-title",
+        "Progresas iki " + (info.level + 1) + " lygio"
+      );
+
+      setText(
+        "xp-progress-note",
+        "Šiame lygyje: " + (xp - info.start) + " / " +
+        (info.next - info.start) + " XP. Iki " + (info.level + 1) +
+        " lygio liko " + (info.next - xp) + " XP."
+      );
+    }
+  }
+
+  function changeSkillStatus(id, newStatus) {
+    const skill = skills.find((item) => item.id === id);
+
+    if (!skill || !statuses.includes(newStatus)) {
+      return;
+    }
+
+    skill.busena = newStatus;
+
+    renderSkills();
+    updateInformation();
+  }
+
+  renderSkills();
+  updateInformation();
+});
